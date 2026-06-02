@@ -1,5 +1,7 @@
 # React Presentation Boilerplate
 
+[![Use this template](https://img.shields.io/badge/Use%20this%20template-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/alibanana/react-presentation-boilerplate/generate)
+
 A dark-themed, keyboard-navigable presentation framework built with **React 18**, **TypeScript**, **Vite 6**, and **Tailwind CSS v3**.
 
 ## Features

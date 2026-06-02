@@ -1,0 +1,141 @@
+/* ── Teleprompter design tokens ───────────────────────────────── */
+:root {
+  --tp-bg:              #080810;
+  --tp-surface:         #0e0e1c;
+  --tp-border:          #1e1e36;
+  --tp-text:            #f0ede8;
+  --tp-text-muted:      #6b7280;
+  --tp-text-dim:        #374151;
+  --tp-cue:             #4ade80;
+  --tp-cue-bg:          rgba(74, 222, 128, 0.07);
+  --tp-accent:          #818cf8;
+  --tp-accent-glow:     rgba(129, 140, 248, 0.15);
+  --tp-accent-border:   rgba(129, 140, 248, 0.25);
+  --tp-gold:            #fbbf24;
+  --tp-gold-glow:       rgba(251, 191, 36, 0.2);
+}
+
+/* ── Script animation ─────────────────────────────────────────── */
+@keyframes tp-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.tp-script-enter {
+  animation: tp-fade-in 0.3s ease;
+}
+
+/* ── Section list items ───────────────────────────────────────── */
+.tp-section-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px;
+  width: 100%;
+  background: none;
+  border: none;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  color: var(--tp-text-muted);
+  font-size: 12px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  text-align: left;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+  line-height: 1.4;
+}
+
+.tp-section-item:hover {
+  color: var(--tp-text);
+  background: var(--tp-accent-glow);
+}
+
+.tp-section-item.active {
+  color: var(--tp-accent);
+  background: var(--tp-accent-glow);
+  border-left-color: var(--tp-accent);
+  font-weight: 500;
+}
+
+/* ── Teleprompter buttons ─────────────────────────────────────── */
+.tp-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: transparent;
+  border: 1px solid var(--tp-border);
+  border-radius: 8px;
+  color: var(--tp-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.tp-btn:hover:not(:disabled) {
+  color: var(--tp-text);
+  border-color: var(--tp-accent);
+  background: var(--tp-accent-glow);
+}
+
+.tp-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ── Resizer ──────────────────────────────────────────────────── */
+.tp-resizer {
+  width: 5px;
+  flex-shrink: 0;
+  background: var(--tp-border);
+  cursor: col-resize;
+  position: relative;
+  z-index: 50;
+  transition: background 0.15s;
+}
+
+.tp-resizer::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -6px; right: -6px;
+}
+
+.tp-resizer::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2px;
+  height: 28px;
+  border-radius: 1px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--tp-text-muted) 0px,
+    var(--tp-text-muted) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+.tp-resizer:hover,
+.tp-resizer.dragging {
+  background: var(--tp-accent);
+}
+
+.tp-resizer:hover::after,
+.tp-resizer.dragging::after {
+  opacity: 1;
+}
+
+/* ── Scrollbars ───────────────────────────────────────────────── */
+.tp-scrollbar::-webkit-scrollbar { width: 4px; }
+.tp-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.tp-scrollbar::-webkit-scrollbar-thumb { background: var(--tp-border); border-radius: 2px; }
+.tp-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--tp-accent); }
